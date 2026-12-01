@@ -171,6 +171,19 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
 .ptable{font-size:14px}
 .ptable td,.ptable th{white-space:nowrap}
 /* sign-in & players */
+.buddy{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.buddy.center{justify-content:center}
+.buddy svg{flex:none;width:76px;height:76px;cursor:pointer;animation:bbob 2.6s ease-in-out infinite;-webkit-user-select:none;user-select:none}
+.buddy.sm svg{width:54px;height:54px}.buddy.lg svg{width:120px;height:120px}
+.buddy svg.wig{animation:bwig .6s ease}
+.bub{position:relative;background:#fff;color:#2b2559;font-weight:800;font-size:16px;line-height:1.3;padding:10px 14px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.12);max-width:440px}
+.bub:before{content:'';position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#fff}
+.bub.up{margin:0 auto 12px;width:fit-content;text-align:center}
+.bub.up:before{left:50%;top:-8px;margin:0 0 0 -8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+.card .bub{background:#f3f0ff;box-shadow:none}.card .bub:before{border-right-color:#f3f0ff}
+.qhead .buddy{margin:0}.qhead .bub{font-size:14px;padding:6px 10px}
+@keyframes bbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes bwig{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-14deg) scale(1.12)}75%{transform:rotate(14deg) scale(1.12)}}
 .bclogo{display:block;margin:0 auto;font-family:inherit}
 .bclogo.big{width:min(88%,420px);margin:6px auto 10px}
 .bclogo.small{width:min(62%,250px);margin:0 auto 8px}
@@ -224,6 +237,7 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
 <section id="players" class="hidden">
   <div class="wrap">
     <div class="top"><h1>Who’s playing? 👋</h1></div>
+    <div id="playersBuddy"></div>
     <div class="players" id="playerGrid"></div>
     <p class="empty" id="playersMsg"></p>
     <div class="row"><button class="btn alt small" id="signOut"></button></div>
@@ -254,7 +268,7 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
     <svg class="bclogo small" viewBox="0 0 520 200" role="img" aria-label="Brain Child"><use href="#bcMark"/><g font-weight="900" font-size="74" stroke="#2b2559" stroke-width="10" stroke-linejoin="round" paint-order="stroke"><text x="212" y="92" fill="#fff">Brain</text><text x="212" y="168" fill="#ffd23f">Child</text></g></svg>
     <div class="top"><h1 id="homeTitle">My Quest 🚀</h1><div class="pill" id="starsHome">⭐ 0</div></div>
     <div class="row" style="justify-content:space-between;margin:-4px 0 6px"><span class="pill" id="yearPill" style="font-size:14px">Year 4</span><button class="btn alt small" id="switchPlayer">👥 Switch player</button></div>
-    <p class="hello">Pick a quiz. Score <b>9 or 10</b> to unlock a game!</p>
+    <div class="bub up" id="homeBub"></div>
     <div class="card goldcard" id="goldCard" style="margin:8px 0 12px"></div>
     <button class="subj" id="goMistakes" style="width:100%;margin:0 0 12px;background:#fff0f7;border:3px solid #ff5fa2"><span class="emoji">🔁</span><div><b>Fix my mistakes</b><span id="lvlMistakes"></span></div><span class="go">▶</span></button>
     <div class="subjects">
@@ -304,7 +318,7 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
 <section id="topics" class="hidden">
   <div class="wrap">
     <div class="top"><button class="btn alt small" id="topicsBack">← Home</button><div class="pill" id="topicsTitle"></div></div>
-    <p class="hello">Pick a topic. Every topic has its own levels!</p>
+    <div id="topicsBuddy"></div>
     <div class="subjects" id="topicList"></div>
   </div>
 </section>
@@ -316,7 +330,7 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
     <div class="prog" id="prog"></div>
     <div class="warm hidden" id="warmup">💪 Warm-up round! A slightly easier quiz to get you back in the groove.</div>
     <div class="card">
-      <div class="qhead"><span id="qnum"></span><button class="say hidden" id="sayBtn" style="display:none"></button></div>
+      <div class="qhead"><span id="qnum"></span><button class="say hidden" id="sayBtn" style="display:none"></button><span id="qBuddy"></span></div>
       <div class="timerbar hidden" id="timerBar"><div></div></div>
       <div class="q" id="qtext"></div>
       <div class="opts" id="opts"></div>
@@ -332,6 +346,7 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
   <div class="wrap">
     <div class="top"><h1 id="resTitle"></h1><div class="pill" id="starsRes"></div></div>
     <div class="card">
+      <div id="resBuddy"></div>
       <div class="score-big" id="resScore"></div>
       <p class="msg" id="resMsg"></p>
       <p class="sub" id="resSub"></p>
@@ -347,7 +362,7 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
 <section id="picker" class="hidden">
   <div class="wrap">
     <div class="top"><h1>Pick a game 🎮</h1><div class="pill" id="ticketPill"></div></div>
-    <p class="hello" id="pickerMsg"></p>
+    <div id="pickerMsg"></div>
     <div class="picker" id="pickerGrid"></div>
     <div class="row"><button class="btn alt" id="pickerHome">Home</button></div>
   </div>
@@ -2208,7 +2223,57 @@ function levelLabel(l,max){ max=max||3; return l>max ? `Level ${l} · Champion` 
 function quizLabel(q){ if(!q) return ''; const S=SUBJECTS[q.subject]; if(q.subject==='mtc'||q.subject==='mistakes'||q.subject==='general') return S.name; return `${S.name}${q.unit?' · '+unitName(q.subject,q.unit):''} ${levelLabel(getLevel(q.subject,q.unit),S.max)}`; }
 
 let hsSel=null;
+/* ===== Brainy, the Brain Child character ===== */
+function brainy(mood){
+  mood=mood||'happy';
+  const eyes={
+    happy:'<circle cx="78" cy="94" r="13" fill="#fff"/><circle cx="122" cy="94" r="13" fill="#fff"/><circle cx="81" cy="96" r="6.5" fill="#2b2559"/><circle cx="125" cy="96" r="6.5" fill="#2b2559"/><circle cx="83" cy="93" r="2.2" fill="#fff"/><circle cx="127" cy="93" r="2.2" fill="#fff"/>',
+    wow:'<g fill="#ffd23f" stroke="#2b2559" stroke-width="3" stroke-linejoin="round"><polygon points="78.0,78.0 82.5,88.8 94.2,89.7 85.3,97.4 88.0,108.8 78.0,102.7 68.0,108.8 70.7,97.4 61.8,89.7 73.5,88.8"/><polygon points="122.0,78.0 126.5,88.8 138.2,89.7 129.3,97.4 132.0,108.8 122.0,102.7 112.0,108.8 114.7,97.4 105.8,89.7 117.5,88.8"/></g>',
+    oops:'<circle cx="78" cy="96" r="13" fill="#fff"/><circle cx="122" cy="96" r="13" fill="#fff"/><circle cx="78" cy="99" r="6.5" fill="#2b2559"/><circle cx="122" cy="99" r="6.5" fill="#2b2559"/><path d="M64 84l22-7M136 84l-22-7" stroke="#2b2559" stroke-width="5" stroke-linecap="round" fill="none"/>',
+    think:'<circle cx="78" cy="94" r="13" fill="#fff"/><circle cx="122" cy="94" r="13" fill="#fff"/><circle cx="83" cy="88" r="6.5" fill="#2b2559"/><circle cx="127" cy="88" r="6.5" fill="#2b2559"/>',
+    cool:'<path d="M58 84h84v8c0 12-10 18-20 18s-18-6-20-16h-4c-2 10-10 16-20 16s-20-6-20-18z" fill="#2b2559"/><path d="M68 90l10 0M112 90l10 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>',
+    laugh:'<path d="M66 96c6-10 18-10 24 0M110 96c6-10 18-10 24 0" stroke="#2b2559" stroke-width="6" stroke-linecap="round" fill="none"/>'
+  };
+  const mouth={
+    happy:'<path d="M84 116c8 10 24 10 32 0" fill="#fff" stroke="#2b2559" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+    wow:'<path d="M82 114h36c0 22-36 22-36 0z" fill="#b0303a" stroke="#2b2559" stroke-width="5" stroke-linejoin="round"/><path d="M90 126c6-5 14-5 20 0" fill="#ff8fa3"/>',
+    oops:'<path d="M88 119c8 6 16 6 24 0" fill="none" stroke="#2b2559" stroke-width="5" stroke-linecap="round"/><path d="M150 70c5 8 5 13 0 15-5-2-5-7 0-15z" fill="#8fd3ff" stroke="#2b2559" stroke-width="2.5"/>',
+    think:'<path d="M90 120h18" stroke="#2b2559" stroke-width="5" stroke-linecap="round"/><text x="156" y="52" font-size="44" font-weight="900" fill="#ffd23f" stroke="#2b2559" stroke-width="3" paint-order="stroke">?</text>',
+    cool:'<path d="M86 118c8 8 22 8 30-2" fill="none" stroke="#2b2559" stroke-width="5" stroke-linecap="round"/>',
+    laugh:'<path d="M80 110h40c0 26-40 26-40 0z" fill="#b0303a" stroke="#2b2559" stroke-width="5" stroke-linejoin="round"/><path d="M82 112h36v6h-36z" fill="#fff"/>'
+  };
+  const m=eyes[mood]?mood:'happy', party=mood==='party';
+  const armL = (m==='wow'||party||m==='laugh') ? 'M34 112c-14-6-20-18-18-32' : 'M34 112c-12 4-16 14-14 24';
+  const armR = m==='think' ? 'M166 112c10 4 6 20-22 18' : 'M166 112c12-8 16-22 12-34';
+  const hat = party ? '<path d="M100 -6l26 44h-52z" fill="#5bc0ff" stroke="#2b2559" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="-6" r="7" fill="#ffd23f" stroke="#2b2559" stroke-width="3"/><path d="M84 22l30 6M90 10l18 4" stroke="#ff5fa2" stroke-width="5"/>' : '';
+  const E=party?eyes.wow:eyes[m], M=party?mouth.wow:mouth[m];
+  return `<svg viewBox="-6 -18 212 206" data-brainy="1" role="img" aria-label="Brainy"><g fill="#ffd23f"><path d="M22 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M176 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+  <g stroke="#2b2559" stroke-width="7" stroke-linecap="round" fill="none"><path d="M70 150v22M130 150v22"/><path d="${armL}"/><path d="${armR}"/></g>
+  <g fill="#2b2559"><ellipse cx="66" cy="176" rx="13" ry="7"/><ellipse cx="134" cy="176" rx="13" ry="7"/></g>
+  <path d="M100 36c-10-12-32-12-40 2-16-2-28 10-26 26-12 8-14 26-4 36-4 16 8 30 24 30 8 12 26 14 36 4 4 4 6 4 10 0 10 10 28 8 36-4 16 0 28-14 24-30 10-10 8-28-4-36 2-16-10-28-26-26-8-14-30-14-40-2z" fill="#ff8fc0" stroke="#2b2559" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M100 36v26m0 14v58M62 60c8 0 14 6 14 14M138 60c-8 0-14 6-14 14M40 100c8-2 16 2 18 10M160 100c-8-2-16 2-18 10" fill="none" stroke="#e0559a" stroke-width="6" stroke-linecap="round"/>
+  ${hat}${E}${M}
+  <ellipse cx="60" cy="112" rx="8" ry="5" fill="#ff5fa2" opacity=".55"/><ellipse cx="140" cy="112" rx="8" ry="5" fill="#ff5fa2" opacity=".55"/></svg>`;
+}
+function buddy(mood,text,cls){ return `<div class="buddy ${cls||''}">${brainy(mood)}${text?`<div class="bub">${text}</div>`:''}</div>`; }
+const BRAINY_TICKLE=['Hee hee, that tickles!','Boop! You poked my thinking bit!','Careful, I’m full of clever!','Did you know? I’m 100% brain. No bones!','Wheee! Do it again!','I was just thinking about cheese. And maths. Mostly cheese.'];
+document.addEventListener('click',e=>{
+  const sv=e.target.closest&&e.target.closest('svg[data-brainy], .bclogo'); if(!sv) return;
+  sv.classList.remove('wig'); void sv.getBoundingClientRect(); sv.classList.add('wig'); try{ beep(700+Math.random()*300,.06,'triangle'); }catch(_){}
+  const wrap=sv.closest('.buddy'), bub=wrap?wrap.querySelector('.bub'):(sv.classList.contains('small')?document.querySelector('#homeBub'):null);
+  if(bub){ if(bub.dataset.keep==null) bub.dataset.keep=bub.innerHTML; bub.textContent=pick(Math.random()<0.5?BRAINY_TICKLE:JOKES); clearTimeout(bub._t); bub._t=setTimeout(()=>{ bub.innerHTML=bub.dataset.keep; delete bub.dataset.keep; },5000); }
+});
+function homeHello(){
+  const h=new Date().getHours(), nm=(player&&player.name)||'superstar', hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const nMis=Object.keys(data.review||{}).length, last=(data.history||[]).slice(-1)[0];
+  const lines=[`${hi}, ${nm}! Ready to grow your brain?`,`${hi}, ${nm}! Score <b>9 or 10</b> to unlock a game!`,`Hi ${nm}! I’ve been doing brain push-ups. Your turn!`,`${nm}! You’re back! I saved you the best questions.`];
+  if(last&&last.score===last.n) lines.push(`Last time you got ${last.score} out of ${last.n}, ${nm}. Superstar!`);
+  if(nMis) lines.push(`Psst, ${nm}… ${nMis} tricky question${nMis===1?' is':'s are'} waiting in “Fix my mistakes”. We’ve got this!`);
+  if((data.perfects||0)===2) lines.push(`Two perfect quizzes in a row, ${nm}! One more for a GOLDEN TICKET!`);
+  return pick(lines);
+}
 function renderHome(){
+  { const hb=$('#homeBub'); if(hb){ delete hb.dataset.keep; hb.innerHTML=homeHello(); } }
   $('#starsHome').textContent='⭐ '+data.stars;
   const nMis=Object.keys(data.review||{}).length; $('#goMistakes').style.display=nMis?'':'none'; $('#lvlMistakes').textContent=`${nMis} question${nMis===1?'':'s'} to try again – get one right and it disappears`;
   const gn=data.golden||0, gp=data.perfects||0;
@@ -2244,6 +2309,7 @@ function renderTopics(subject){
   const row=(unit,emoji,name,tag)=>`<button class="subj" data-unit="${unit}"><span class="emoji">${emoji}</span><div><b>${name}</b><span>${levelLabel(getLevel(subject,unit),S.max)}${tag?' · <em class="tag">📍 this half-term</em>':''}</span></div><span class="go">▶</span></button>`;
   $('#topicList').innerHTML=row('mixed','🎲','Mixed: a bit of everything',false)+S.order.map(u=>row(u,S.units[u].emoji,S.units[u].name,now.includes(u))).join('');
   document.querySelectorAll('#topicList .subj').forEach(b=>b.onclick=()=>startTest(subject,b.dataset.unit));
+  $('#topicsBuddy').innerHTML=buddy('think',pick(['Pick a topic. Every topic has its own levels!','Hmm, which one today? You choose!','Ooh, I like all of these. Pick one!']));
   show('topics');
 }
 function renderHS(){
@@ -2284,6 +2350,9 @@ function renderQ(){
   $('#qtext').innerHTML=(q.isReview?'<span class="revtag">🔁 Practice again</span>':'')+(q.gk?`<span class="revtag" style="background:#e6f4ff;color:#2a7ab8">${q.gk}</span>`:'')+q.q+(q.extra||'');
   wrapWords($('#qtext'),q);
   $('#feedback').innerHTML=''; $('#nextRow').classList.add('hidden');
+  { const n=cur.qs.length, i=cur.i, streak=(()=>{ let k=0; for(let j=i-1;j>=0&&cur.marks[j];j--) k++; return k; })();
+    const line = cur.subject==='mtc' ? '' : i===0 ? pick(['Let’s go!','Brain: ON!','You’ve got this!']) : streak>=3 ? pick([`${streak} in a row! 🔥`,'You’re on fire!','Unstoppable!']) : i===n-1 ? pick(['Last one!','Final question!']) : i===Math.floor(n/2) ? 'Halfway there!' : q.isReview ? 'I remember this one!' : '';
+    $('#qBuddy').innerHTML=buddy(streak>=3?'wow':'think',line,'sm'); }
   const box=$('#opts'); box.innerHTML='';
   const isIn=q.type==='input';
   $('#inputArea').classList.toggle('hidden',!isIn); box.classList.toggle('hidden',isIn);
@@ -2338,12 +2407,12 @@ function mark(right,timeout){
   if(right){
     cur.score++; data.stars++; save(); happy();
     const p=document.createElement('div'); p.className='pop'; p.textContent=pick(['+1 ⭐','Yes! ⭐','Brilliant! ⭐','Nailed it! ⭐']); document.body.appendChild(p); setTimeout(()=>p.remove(),950);
-    $('#feedback').innerHTML='<span class="good">Correct! 🎉</span>';
+    $('#feedback').innerHTML=buddy(pick(['wow','laugh','happy']),'<span class="good">'+pick(['Correct! 🎉','Yes! You nailed it! 🎉','Boom! Right answer! 🎉','Clever clogs! 🎉','Spot on! 🎉'])+'</span>','sm'); $('#qBuddy').innerHTML='';
     setTimeout(next, mtc?450:850);
   } else {
     beep(330,.15,'sine');
     const shown=(q.pre||'')+q.answer+(q.post&&q.type==='input'?' '+q.post:'');
-    $('#feedback').innerHTML=`${timeout?'Time’s up! ':'Nice try! '}The answer is <b>${shown.replace(/</g,'&lt;')}</b>.`;
+    $('#feedback').innerHTML=buddy('oops',`${timeout?'Time’s up! ':pick(['Nice try! ','Ooh, so close! ','Good guess! ','That one’s tricky! '])}The answer is <b>${shown.replace(/</g,'&lt;')}</b>.${mtc?'':' '+pick(['We’ll get it next time.','Mistakes make brains grow!','I’ll bring it back later so you can get it.','Even I get that one wrong sometimes.'])}`,'sm'); $('#qBuddy').innerHTML='';
     if(mtc) setTimeout(next,1300); else $('#nextRow').classList.remove('hidden');
   }
 }
@@ -2377,6 +2446,7 @@ function finishTest(){
   $('#starsRes').textContent='⭐ '+data.stars;
   $('#resScore').textContent=`${cur.score} / ${n}`;
   const s=cur.score;
+  $('#resBuddy').innerHTML=buddy(s===n?'party':pass?'wow':s>=need-2?'happy':'oops', s===n?pick(['PERFECT! I’m doing a happy dance!','Every single one! My neurons are fizzing!','10 out of 10! You absolute legend!']):pass?pick(['Brilliant work! Game time!','Wow! Your brain is on fire today!','Yes! You’ve earned a game!']):s>=need-2?pick(['Sooo close! One more go and you’ve got it.','Nearly! I believe in you.']):pick(['Good effort! Every question makes your brain stronger.','That was a tough one. Shall we try again together?','No worries! Tricky quizzes are how brains grow.']),'center');
   $('#resMsg').textContent = s===n?'PERFECT! 🌟🎉': pass?'Brilliant! 🎉': s>=need-2?'So close! 💪':'Good effort! 💪';
   $('#resSub').textContent = cur.boost ? (pass?'Warm-up done! You’re back on track 💪 Next time is the normal level again.':'Good practice! Every go makes your brain stronger 🧠') : pass ? (cur.subject==='mtc' ? '+5 bonus stars and a game ticket!' : `+5 bonus stars. Next time this will be ${levelLabel(cur.level+1,S.max)}!`) : `Score ${need} or more to win a game ticket. You can do it!`;
   $('#resUnlock').classList.toggle('hidden', !pass);
@@ -3385,7 +3455,7 @@ function bestOf(id){ const l=data.scores[id]; return l&&l.length?l[0].score:0; }
 function renderPicker(){
   const t=data.tickets;
   $('#ticketPill').textContent='🎟️ '+t;
-  $('#pickerMsg').textContent = t>0 ? `You have ${t} ticket${t>1?'s':''}. Pick a game!` : 'No tickets left. Score 9 or 10 in a quiz to win one!';
+  $('#pickerMsg').innerHTML = t>0 ? buddy('cool',pick([`You have ${t} ticket${t>1?'s':''}. Pick a game!`,`Game time! ${t} ticket${t>1?'s':''} to spend. Choose wisely… or wildly!`,`You earned this. ${t} ticket${t>1?'s':''}! Which game?`])) : buddy('oops','No tickets left! Score <b>9 or 10</b> in a quiz and I’ll hand one over.');
   $('#pickerGrid').innerHTML=GAME_ORDER.map(id=>{ const d=GAMES[id]; return `<button class="gcard" data-g="${id}" ${t>0?'':'disabled style="opacity:.55"'}><span class="emoji">${d.emoji}</span><b>${d.name}</b><span>${d.desc}</span><em>Best: ${bestOf(id)}</em></button>`; }).join('');
   document.querySelectorAll('#pickerGrid .gcard').forEach(b=>b.onclick=()=>openGame(b.dataset.g));
   show('picker');
@@ -3485,7 +3555,7 @@ function endGame(){
   const top=rank===0&&g.score>0;
   if(top){ confetti(); happy(); }
   const id=g.id; hsSel=id;
-  overlay(`<div class="card"><h2>${top?'🏆 NEW HIGH SCORE!':'Game over!'}</h2><div class="score-big" style="font-size:52px">${g.score}</div><p style="margin:0 0 6px">${pick(GAMEOVER_LINES)}</p>
+  overlay(`<div class="card"><h2>${top?'🏆 NEW HIGH SCORE!':'Game over!'}</h2><div class="score-big" style="font-size:52px">${g.score}</div>${buddy(top?'party':'laugh',pick(GAMEOVER_LINES),'center')}
     <p style="margin:0 0 6px;font-weight:800">${GAMES[id].emoji} ${GAMES[id].name}</p>${hsTable(id,rank<10?rank:-1)}
     <div class="row">${lastQuiz?`<button class="btn green" id="nextChallenge">${lastQuiz.subject==='mtc'?'Try the Times Tables Check again':'Next: '+quizLabel(lastQuiz)} ▶</button>`:''}
     ${data.tickets>0?`<button class="btn green" id="sameGame">${GAMES[id].emoji} Play ${GAMES[id].name} again (🎟️ ${data.tickets})</button><button class="btn" id="anotherGame">Pick a different game</button>`:`<p style="margin:6px 0;font-weight:700">🎟️ Out of tickets! Score 9 or 10 in a quiz to play again.</p>`}
@@ -3609,7 +3679,7 @@ const AVATARS=['🚀','🦄','🐉','🦊','🐼','⚽','🌈','🦖','🐱','�
 let newYear=null, newAv=AVATARS[0];
 function showWelcome(){ mode=null; player=null; $('#signMsg').textContent=''; show('welcome'); }
 async function showPlayers(){
-  player=null; show('players');
+  player=null; $('#playersBuddy').innerHTML=buddy('happy',pick(['Hello! Who’s playing today?','Tap your name and let’s go!'])); show('players');
   $('#signOut').textContent = mode==='cloud' ? 'Sign out' : '← Sign in with Google instead';
   $('#whoMsg').textContent = mode==='cloud' ? `Signed in as ${user&&user.email||''} · progress is saved to your account` : 'Playing without signing in · progress is saved in this browser only';
   $('#playersMsg').textContent='Loading…'; $('#playerGrid').innerHTML='';
