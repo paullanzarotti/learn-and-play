@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Magic School">
+<meta name="apple-mobile-web-app-title" content="Brain Child">
 <meta name="theme-color" content="#5b4bdb">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
-<title>S&amp;K's Magic School</title>
+<title>Brain Child</title>
 <style>
 :root{--bg1:#5b4bdb;--bg2:#9a5cf5;--ink:#2b2559;--good:#22b866;--soft:#ffb347;--accent:#ff5fa2;--muted:#8a84b8;--chip:#ece9ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -193,8 +193,8 @@ canvas{display:block;width:100%;border-radius:20px;background:#1d1747;touch-acti
 <!-- WELCOME / SIGN IN -->
 <section id="welcome" class="hidden">
   <div class="wrap">
-    <div class="welcome-logo">🪄</div>
-    <h1 style="text-align:center">S&amp;K's Magic School ✨</h1>
+    <div class="welcome-logo">🧠</div>
+    <h1 style="text-align:center">Brain Child 🧠</h1>
     <p class="hello" style="text-align:center">Fun quizzes for Year 2 and Year 4. Score 9 or 10 to unlock a game!</p>
     <div class="card" style="text-align:center">
       <h2>Grown-ups: sign in to save progress</h2>
@@ -3629,7 +3629,7 @@ $('#createGo').onclick=async()=>{
 };
 $('#guestGo').onclick=()=>{ mode='guest'; lsSet(MKEY,'guest'); showPlayers(); };
 $('#gSign').onclick=async()=>{
-  if(window.top!==window.self){ $('#signMsg').textContent='Google sign-in only works on the S&K’s Magic School website, not inside Claude. For now, tap “Play without signing in”.'; return; }
+  if(window.top!==window.self){ $('#signMsg').textContent='Google sign-in only works on the Brain Child website, not inside Claude. For now, tap “Play without signing in”.'; return; }
   if(!sb){ $('#signMsg').textContent='Google sign-in couldn’t load. Check your internet, or play without signing in.'; return; }
   $('#signMsg').textContent='Opening Google…';
   try{ const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}); const j=await r.json(); if(j&&j.external&&j.external.google===false){ $('#signMsg').textContent='Google sign-in isn’t switched on yet. A grown-up needs to finish the set-up. For now, tap “Play without signing in”.'; return; } }catch(e){}
